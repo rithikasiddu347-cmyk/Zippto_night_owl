@@ -1,0 +1,29 @@
+Group sizes {'free_delivery': 21098, 'control': 20902} sample ratio p = 0.339
+
+--- Randomisation check: BEFORE launch ---
+orders per user                  free=   3.4076 control=   3.4141 diff= -0.0065 CI=[-0.0648, 0.0517] p=0.8257
+margin per user                  free= 331.3982 control= 333.5692 diff= -2.1710 CI=[-8.2573, 3.9153] p=0.4845
+AOV                              free= 575.6640 control= 578.4925 diff= -2.8285 CI=[-6.5235, 0.8665] p=0.1335
+
+--- Effect: night, since launch ---
+conversion (any night order)     free=   0.2153 control=   0.2118 diff=  0.0035 CI=[-0.0043, 0.0114] p=0.3773
+night orders per user            free=   0.7467 control=   0.6501 diff=  0.0966 CI=[0.0670, 0.1262] p=1.661e-10
+night margin per user            free=  27.8211 control=  40.2984 diff=-12.4774 CI=[-14.1554, -10.7993] p=5.503e-48
+AOV per order (per customer)     free= 473.8930 control= 474.3380 diff= -0.4450 CI=[-6.4473, 5.5572] p=0.8845
+margin per order (per customer)  free=  36.8883 control=  61.9329 diff=-25.0446 CI=[-26.3624, -23.7269] p=2.438e-282
+
+--- All orders (day + night) since launch ---
+orders per user                  free=   4.2006 control=   4.0714 diff=  0.1292 CI=[0.0635, 0.1949] p=0.0001155
+margin per user                  free= 364.3706 control= 371.8357 diff= -7.4650 CI=[-13.7720, -1.1580] p=0.02035
+
+--- Novelty check: night orders per user by week ---
+g     control  free_delivery  lift_pct
+week                                  
+1      0.0794         0.1084   36.5735
+2      0.0789         0.1003   27.1882
+3      0.0851         0.0954   12.0466
+4      0.0790         0.0904   14.4234
+5      0.0801         0.0883   10.1906
+6      0.0815         0.0917   12.5093
+7      0.0819         0.0880    7.4668
+8      0.0843         0.0842   -0.0289
