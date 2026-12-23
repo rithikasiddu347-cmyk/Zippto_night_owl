@@ -1,3 +1,4 @@
+import altair as alt
 import pandas as pd
 import streamlit as st
 
@@ -31,13 +32,17 @@ def metrics(x):
             "Margin / order (₹)": x.margin.mean(), "Repeat rate %": 100 * (per_customer >= 2).mean(),
             "On-time %": 100 * x.on_time.mean()}
 
-for box, (name, value) in zip(st.columns(6), metrics(d).items()):
-    box.metric(name, f"{value:,.0f}" if name in ("Orders", "GMV (₹)") else f"{value:,.2f}")
+for box, (name, value) in zip(st.columns(3) + st.columns(3), metrics(d).items()):
+    text = (f"{value:,.0f}" if name == "Orders"
+            else f"{value / 1e7:,.2f} Cr" if name == "GMV (₹)" else f"{value:,.2f}")
+    box.metric(name, text)
 
 weekly = d.groupby("week").agg(Orders=("order_id", "size"), GMV=("gmv", "sum"),
                                AOV=("gmv", "mean"), Margin_per_order=("margin", "mean"))
 choice = st.selectbox("Weekly trend", weekly.columns)
-st.line_chart(weekly[choice])
+# static chart: mouse scrolling cannot zoom it away
+st.altair_chart(alt.Chart(weekly.reset_index()).mark_line(point=True).encode(
+    x=alt.X("week:O", title="Week starting"), y=alt.Y(f"{choice}:Q")), use_container_width=True)
 
 st.subheader("Drill-down: city → store → orders")
 def table(col):
